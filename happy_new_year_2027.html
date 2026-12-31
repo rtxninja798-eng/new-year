@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:radial-gradient(circle at center,#24104b,#08051c,#000);color:white;min-height:100vh;overflow-x:hidden;text-align:center}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.stars{position:fixed;inset:0;background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#ffd700 1px,transparent 1px);background-size:45px 45px,80px 80px;animation:stars 15s linear infinite;opacity:.5;pointer-events:none}
+@keyframes stars{from{transform:translateY(0)}to{transform:translateY(-100px)}}
+.container{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px 18px}
+.top{color:#ffd700;letter-spacing:6px;font-size:13px;font-weight:bold;animation:glow 2s infinite alternate}
+h1{font-size:clamp(35px,10vw,65px);margin-top:25px;color:#fff;text-shadow:0 0 15px #ff00dd,0 0 35px #ff00dd;animation:pulse 2s infinite}
+.year{font-size:clamp(75px,20vw,120px);font-weight:900;background:linear-gradient(180deg,#fff,#ffd700,#ff8c00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 15px #ffcc00)}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes glow{to{text-shadow:0 0 20px gold}}
+.subtitle{font-size:17px;color:#ffe7ff;margin:15px 0;line-height:1.7}
+.countdown{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap;justify-content:center}
+.time{background:#ffffff18;border:1px solid #ffd700;border-radius:15px;padding:14px;min-width:65px;box-shadow:0 0 15px #ffd70033}
+.time strong{display:block;color:#ffd700;font-size:25px}
+.time span{font-size:10px;letter-spacing:2px}
+button{padding:15px 25px;border:none;border-radius:40px;margin:10px;font-weight:bold;font-size:14px;color:#220d37;background:linear-gradient(90deg,#ffd700,#ff80d5);box-shadow:0 0 20px #ffb6ff77;cursor:pointer}
+.card{width:100%;max-width:450px;padding:25px;margin-top:25px;border:1px solid #ffd70077;background:#ffffff12;border-radius:22px;backdrop-filter:blur(12px);display:none;animation:appear 1s ease}
+.card h2{color:#ffd700;margin-bottom:15px}
+.card p{line-height:1.9;color:#fff0ff;font-size:15px}
+@keyframes appear{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.footer{margin-top:30px;color:#e7c7ff;font-size:12px;letter-spacing:2px}
+.heart{color:#ff5ca8;font-size:25px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<canvas id="fireworks"></canvas>
+<div class="container">
+  <div class="top">✦ A NEW CHAPTER BEGINS ✦</div>
+  <h1>HAPPY NEW YEAR</h1>
+  <div class="year">2027</div>
+  <div class="subtitle">✨ LEMBARAN BARU, HARAPAN BARU ✨<br>Selamat datang tahun yang penuh kemungkinan!</div>
+  <div class="countdown">
+    <div class="time"><strong id="days">00</strong><span>HARI</span></div>
+    <div class="time"><strong id="hours">00</strong><span>JAM</span></div>
+    <div class="time"><strong id="minutes">00</strong><span>MENIT</span></div>
+    <div class="time"><strong id="seconds">00</strong><span>DETIK</span></div>
+  </div>
+  <p>🎇 Mari sambut masa depan dengan senyuman 🎇</p>
+  <button onclick="showMessage()">💌 BUKA PESAN SPESIAL</button>
+  <button onclick="fireworkShow()">🎆 RAYAKAN SEKARANG</button>
+  <button onclick="toggleMusic()" id="musicButton">🎵 MUSIK: OFF</button>
+  <div class="card" id="message">
+    <h2>✨ UNTUK TAHUN 2027 ✨</h2>
+    <p>
+      Terima kasih untuk semua cerita di tahun sebelumnya.
+      Untuk setiap tawa, perjuangan, kenangan, dan pelajaran yang telah dilewati.
+      <br><br>
+      Semoga tahun ini membawa lebih banyak kebahagiaan, kesehatan, rezeki,
+      keberhasilan, serta orang-orang baik di sekitar kita.
+      <br><br>
+      Jangan takut memulai kembali. Jangan menyerah pada impian.
+      Sebab masih banyak keindahan yang menunggu untuk ditemukan.
+      <br><br>
+      SELAMAT TAHUN BARU 2027! 🎆
+    </p>
+    <div class="heart">♥ ♥ ♥</div>
+  </div>
+  <div class="footer">MADE WITH LOVE • 31 DECEMBER 2026</div>
+</div>
+<!-- Musik piano dibuat langsung oleh browser, jadi tidak perlu file MP3 tambahan. -->
+<script>
+const target = new Date("January 1, 2027 00:00:00 GMT+0700").getTime();
+function updateCountdown(){
+  let distance=target-Date.now();
+  if(distance<=0){
+    ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).innerText="00");
+    document.querySelector(".subtitle").innerHTML="🎉 SELAMAT TAHUN BARU 2027! 🎉";
+    return;
+  }
+  document.getElementById("days").innerText=Math.floor(distance/86400000);
+  document.getElementById("hours").innerText=Math.floor(distance%86400000/3600000);
+  document.getElementById("minutes").innerText=Math.floor(distance%3600000/60000);
+  document.getElementById("seconds").innerText=Math.floor(distance%60000/1000);
+}
+setInterval(updateCountdown,1000);updateCountdown();
+function showMessage(){document.getElementById("message").style.display="block";fireworkShow();}
+const canvas=document.getElementById("fireworks"),ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+resize();window.addEventListener("resize",resize);
+let particles=[];
+function burst(x,y){
+  let colors=["#ffd700","#ff00dd","#00e5ff","#ffffff","#ff5722","#a78bfa"];
+  for(let i=0;i<100;i++){
+    let angle=Math.random()*Math.PI*2,speed=Math.random()*5+1;
+    particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:100,color:colors[Math.floor(Math.random()*colors.length)]});
+  }
+}
+function fireworkShow(){for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.65),i*350)}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;
+    ctx.globalAlpha=Math.max(0,p.life/100);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();
+    if(p.life<=0)particles.splice(i,1);
+  });
+  ctx.globalAlpha=1;requestAnimationFrame(animate);
+}
+animate();setInterval(()=>burst(Math.random()*canvas.width,Math.random()*canvas.height*.55),1800);
+let playing=false;
+let audioContext=null;
+let pianoTimer=null;
+let noteIndex=0;
+
+// Melodi piano orisinal sederhana; audio dihasilkan langsung oleh browser.
+const melody=[
+  [523.25,0.42],[659.25,0.42],[783.99,0.65],[659.25,0.42],
+  [587.33,0.42],[659.25,0.42],[698.46,0.65],[587.33,0.42],
+  [523.25,0.42],[587.33,0.42],[659.25,0.65],[523.25,0.42],
+  [493.88,0.42],[523.25,0.42],[587.33,0.85],[0,0.3],
+  [523.25,0.42],[659.25,0.42],[783.99,0.65],[880.00,0.65],
+  [783.99,0.42],[659.25,0.42],[587.33,0.85],[0,0.35]
+];
+
+function pianoNote(freq,duration){
+  if(!audioContext || freq===0)return;
+  const now=audioContext.currentTime;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  const overtone=audioContext.createOscillator();
+  const overtoneGain=audioContext.createGain();
+
+  osc.type="triangle";
+  osc.frequency.setValueAtTime(freq,now);
+  overtone.type="sine";
+  overtone.frequency.setValueAtTime(freq*2.01,now);
+
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.exponentialRampToValueAtTime(0.16,now+0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+duration);
+
+  overtoneGain.gain.setValueAtTime(0.0001,now);
+  overtoneGain.gain.exponentialRampToValueAtTime(0.035,now+0.01);
+  overtoneGain.gain.exponentialRampToValueAtTime(0.0001,now+duration*0.65);
+
+  osc.connect(gain);gain.connect(audioContext.destination);
+  overtone.connect(overtoneGain);overtoneGain.connect(audioContext.destination);
+  osc.start(now);overtone.start(now);
+  osc.stop(now+duration+0.03);overtone.stop(now+duration+0.03);
+}
+
+function playNextNote(){
+  if(!playing)return;
+  const [freq,duration]=melody[noteIndex];
+  pianoNote(freq,duration);
+  noteIndex=(noteIndex+1)%melody.length;
+  pianoTimer=setTimeout(playNextNote,duration*1000+100);
+}
+
+async function toggleMusic(){
+  const btn=document.getElementById("musicButton");
+  if(!playing){
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx){alert("Browser ini belum mendukung audio.");return;}
+    if(!audioContext)audioContext=new AudioCtx();
+    if(audioContext.state==="suspended")await audioContext.resume();
+    playing=true;
+    btn.innerText="🎵 MUSIK PIANO: ON";
+    playNextNote();
+  }else{
+    playing=false;
+    clearTimeout(pianoTimer);
+    btn.innerText="🎵 MUSIK PIANO: OFF";
+  }
+}
+</script>
+</body>
+</html>
